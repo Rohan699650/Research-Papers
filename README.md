@@ -1,3 +1,13 @@
+
+# 📑 Research Papers by Rohan Kulkarni
+
+This repository is a collection of my research papers in the field of **Computer Science, Machine Learning, Deep Learning, and AI Applications**.  
+Each folder contains the PDF of the paper along with relevant details such as conference/journal name and publication status.  
+
+---
+
+
+
 # 📄 Research Paper: Dual-Domain Image-to-Image Translation for Cotton Leaf Reddening Disease Simulation Using StarGAN
 
 Welcome to the repository hosting my research paper accepted at the **7th International Conference on Communication and Intelligent Systems (ICCIS 2025)**, BITS Pilani, Goa.  
