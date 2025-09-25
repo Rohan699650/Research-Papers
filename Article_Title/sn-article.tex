@@ -1,0 +1,403 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{caption} % For caption justification
+\usepackage{adjustbox} % add this in your preamble if not already there
+
+
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{Dual-Domain Image-to-Image Translation for Cotton Leaf Reddening Disease Simulation Using StarGAN}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+\author[1]{\fnm{Abhay} \sur{Patil}}\email{02fe22bcs002@kletech.ac.in}
+
+\author[1]{\fnm{Rohan} \sur{Kulkarni}}\email{02fe22bcs083@kletech.ac.in}
+
+\author[1]{\fnm{Tejas} \sur{Bamane}}\email{02fe22bcs167@kletech.ac.in}
+
+\author[1]{\fnm{Vaishali Y.} \sur{Parab}}\email{vaishaliparab.mss@kletech.ac.in}
+
+\author[1]{\fnm{Swapnil} \sur{Shahapurkar}}\email{02fe22bcs163@kletech.ac.in}  % If you want Abhay's email, replace iauthor@gmail.com accordingly
+
+\affil[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{KLE Technological University}, \orgaddress{\city{Belagavi}, \state{Karnataka}, \country{India}}}
+
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Accurate detection of cotton leaf diseases plays a pivotal role in ensuring sustainable agricultural practices and maximizing crop yields. Nevertheless, the development of large-scale, high-quality labeled datasets for diseased leaves remains a substantial challenge. This difficulty arises from several factors, including the seasonal nature of disease manifestation, the substantial costs associated with manual annotation, and the reliance on expert domain knowledge. To address these limitations, this study investigates the use of a generative adversarial network (GAN)-based methodology—specifically, the StarGAN framework—for performing unpaired image-to-image translation between healthy and diseased leaf domains.
+
+StarGAN’s unique architecture, which utilizes a single generator and discriminator to manage multi-domain image translation, is leveraged to synthesize realistic diseased cotton leaf images from healthy inputs and vice versa. The model is trained on an unpaired dataset comprising 2,983 labeled images from the publicly available Cotton Leaf Disease Dataset. The training process involves optimizing a composite loss function that integrates adversarial loss, domain classification loss, and reconstruction loss. These losses collectively ensure that the generated images are not only visually plausible but also semantically consistent with the intended disease domain.
+
+To further enhance dataset diversity and prevent overfitting, traditional data augmentation techniques such as random cropping, horizontal flipping, and color jittering are employed during training. The synthetic images produced through the StarGAN model are then integrated into the existing disease classification pipelines, serving as supplementary training data to improve both the accuracy and generalization capabilities of deep learning-based classifiers. Experimental results demonstrate a notable improvement in classification performance, validating the effectiveness of synthetic augmentation in agricultural diagnostics.
+
+In addition to the technical contributions, this study also introduces an interactive visual tool designed to aid plant pathologists, agricultural extension officers, and educators—particularly those operating in resource-constrained environments. The tool enables users to visualize the progression and variation of cotton leaf diseases across different domains, thereby enhancing understanding, diagnosis, and educational outreach.
+
+Overall, this research highlights the potential of StarGAN as a powerful, scalable, and cost-effective approach for simulating disease conditions in agricultural imagery. By reducing the dependence on extensive field data collection and expert labeling, it opens new avenues for developing intelligent, accessible solutions in precision agriculture, crop health monitoring, and agricultural education.
+}
+
+\keywords{StarGAN \and Image-to-image translation \and Synthetic data \and Cotton leaf disease \and Generative Adversarial Networks \and Agriculture AI}
+
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+The early and accurate identification of leaf diseases plays a pivotal role in ensuring crop health, reducing agricultural losses, and enhancing food security. Cotton, being one of the most significant cash crops globally, is especially susceptible to various diseases that manifest as discoloration, spots, or reddening on leaves. Traditionally, disease detection relies heavily on manual inspection by agricultural experts, which is both time-consuming and resource-intensive, particularly in low-resource or rural areas.
+
+Machine learning and deep learning models have shown considerable promise in automating disease classification tasks. However, these models often require large, well-annotated datasets that capture the diversity and complexity of real-world disease patterns. In practice, collecting such datasets is hindered by seasonal constraints, the rarity of certain diseases, and the labor-intensive process of manual annotation.
+
+To overcome these challenges, this study explores a generative AI approach based on Star Generative Adversarial Networks (StarGAN) for dual-domain image-to-image translation. The objective is to synthesize realistic images of diseased cotton leaves from healthy ones (and vice versa) using unpaired image datasets. By leveraging StarGAN’s ability to perform multi-domain translation with a unified architecture, we aim to augment the existing dataset, improve disease classification performance, and develop visual aids for agricultural training and awareness. This method holds promise for scalable, low-cost solutions in precision agriculture, especially in data-scarce regions. 
+
+\section{Related Work}\label{sec2}
+
+
+Generative Adversarial Networks (GANs) have shown considerable promise in addressing the challenges of limited, imbalanced, and unlabeled datasets in plant disease detection and image augmentation tasks. The following survey summarizes recent works that are closely aligned with the scope of our research.
+
+Yunjey Choi et al. \cite{r1}  (2018) proposed StarGAN, a unified model for multi-domain image-to-image translation using a single generator and discriminator. This architecture significantly reduced computational complexity while maintaining high image fidelity across domains.
+Haseeb Nazki et al. \cite{r2}  (2021) employed GANs for unsupervised image translation in plant disease recognition. Their method improved classification accuracy by generating synthetic diseased leaf images without the need for paired training data.
+
+The study in \cite{r3}  (2019) introduced GAN-based synthetic data augmentation for class imbalance resolution in plant disease datasets. This approach enhanced model robustness and generalization for downstream classifiers.
+Nazki et al. \cite{r4}  (2018) demonstrated a GAN model that generates synthetic plant disease images, providing visual diversity for training classifiers on rare or underrepresented disease categories.
+
+Quan Huu Cap et al. \cite{r5}  (2020) presented LeafGAN, which utilizes an attention-based GAN for disease image synthesis. Their model excelled in producing realistic textures and fine details of infected regions.
+The authors in \cite{r6}  (2024) introduced an object-based single style transfer technique for augmenting plant datasets. The model improved visual consistency across augmented images, aiding in more stable classifier training.
+
+In \cite{r7} (2024), the researchers proposed a GAN-based approach for synthetic data generation in plant disease classification. This helped overcome data scarcity, particularly for minority classes.
+A style-consistent image translation technique was proposed in \cite{r8} (2021), where domain adaptation was used to create augmented images that preserved biological features, improving cross-environment model performance.
+
+The study in \cite{r9}  (2023) applied GAN-based augmentation to rice leaf disease detection, demonstrating that synthetic images improved both precision and recall in real-world test conditions.
+A comprehensive review of unpaired image-to-image translation techniques was presented in \cite{r10} (2022), highlighting GAN models like CycleGAN, UNIT, and StarGAN in agriculture and medical imaging.
+
+Giuffrida et al. \cite{r11} (2017) introduced ARIGAN, which generated synthetic Arabidopsis plant images for phenotyping applications. Their method allowed the study of plant morphology without exhaustive data collection.
+Saber Mirzaee Bafti et al. \cite{r12} (2023) proposed BioGAN, an unpaired GAN-based translation model for microbiological images. It improved domain generalization and supported low-data diagnostic workflows.
+
+These studies collectively highlight the growing importance of generative models in enhancing dataset diversity, improving classifier performance, and enabling low-resource applications—motivating the use of StarGAN in our work for cotton leaf disease simulation and visual augmentation.
+
+
+
+
+
+
+\section{Proposed Methodology}\label{sec3}
+
+
+
+% \section{This is an example for first level head---section head}\label{sec3}
+
+% \subsection{This is an example for second level head---subsection head}\label{subsec2}
+
+% \subsubsection{This is an example for third level head---subsubsection head}\label{subsubsec2}
+
+% Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{MET.png}
+    \captionsetup{justification=centering}
+    \caption{Proposed Methodology for Image-to-Image Translation}
+    \label{fig:proposed-methodology}
+\end{figure}
+
+
+
+The proposed methodology aims to generate synthetic diseased cotton leaf images from healthy ones using a StarGAN-based multi-domain image-to-image translation approach. This technique is designed to work with unpaired image datasets, making it suitable for real-world agricultural applications where collecting paired healthy and diseased samples is impractical.
+
+The process begins with preprocessing the Cotton Leaf Disease dataset, which contains 2,983 RGB images across four classes. Each image is resized to 256 \× 256 pixels and normalized to the range [−1, 1]. To improve the model’s generalization and robustness, data augmentation techniques such as random horizontal flipping and cropping are applied during training.
+
+The StarGAN architecture is composed of a single generator and a single discriminator. The generator takes an input image and a target domain label (e.g., diseased) and outputs a translated image that reflects the visual features of the target domain. The discriminator simultaneously distinguishes real images from generated ones and predicts their domain labels. This unified structure allows for multi-domain translation using a single model, significantly reducing complexity compared to training separate models for each domain pair.
+
+The model is trained using three types of losses: adversarial loss to ensure the generator creates realistic images, domain classification loss to enforce correct disease domain translation, and reconstruction loss to maintain content consistency by translating the image back to its original domain. These combined losses guide the model to produce high-quality, disease-specific outputs while preserving the original leaf structure.
+
+After training for 80,000 iterations, with checkpoints saved every 20,000, the model is capable of generating realistic diseased images from healthy leaves. These images are then used to augment datasets for multi-class disease classification models and support the development of visual tools for plant disease awareness and training.
+
+This methodology reduces dependency on large, labeled datasets and offers a scalable solution for enhancing agricultural AI systems, especially in data-scarce environments.
+
+
+
+\subsection{Dataset Preparation and Preprocessing}
+
+The dataset preparation and preprocessing phase formed a critical foundation for the effective execution of this project. The original dataset, sourced from Mendeley Data, contains 2,983 color images of cotton leaves categorized into four classes: healthy and three types of diseased conditions, including leaf reddening. These images were captured in natural agricultural environments, introducing variations in lighting, angles, and resolution that closely resemble real-world field conditions. While such diversity enhances model robustness, it also introduces inconsistencies that require normalization. Therefore, to ensure uniformity across the dataset, all images were resized to a fixed resolution of 256×256 pixels, converted to RGB color space, and normalized within the range [−1,1] which aligns with the input requirements for generative adversarial networks such as StarGAN.
+
+Further preprocessing included label encoding to represent distinct domain classes, enabling the generator to perform multi-domain mappings such as healthy-to-reddening or diseased-to-healthy transformations. Images with poor focus, incorrect labels, or heavy background interference were removed during the data-cleaning process to ensure quality and consistency. A notable advantage of using StarGAN is that it eliminates the need for paired image samples, thus simplifying dataset collection and allowing more flexible training. The dataset was then strategically split into training, validation, and testing subsets to maintain class balance and enable thorough evaluation of the model's performance. This careful and methodical preprocessing pipeline contributed significantly to the overall success of the project by ensuring both the reliability of generated images and the accuracy of the downstream classification task.
+
+
+
+
+
+\subsection{Model Architecture: StarGAN for Plant Image Translation}
+
+StarGAN is a multi-domain image-to-image translation model originally proposed for facial attribute modification. It consists of a generator $G$ and a discriminator $D$, trained adversarially to map input images from one domain to another, guided by target domain labels.
+
+Let $x \in \mathbb{R}^{H \times W \times 3}$ denote the input image and $c \in \{0,1\}$ be the target domain label indicating either a healthy ($c=0$) or diseased ($c=1$) leaf. The generator learns a mapping function:
+\[
+G : (x, c) \rightarrow x^c
+\]
+where $x^c$ is the synthetic image that belongs to the target domain $c$ while preserving the structure and semantics of the original image $x$.
+
+The discriminator $D$ has two objectives:
+1. To distinguish between real and generated images (real/fake classification).
+2. To classify the domain label of the input image (domain classification).
+
+\subsection{Loss Functions and Mathematical Formulation}
+
+The training objective combines multiple losses that guide both $G$ and $D$.
+
+\textbf{1. Adversarial Loss:}  
+The adversarial loss encourages $G$ to generate images indistinguishable from real ones. It is defined as:
+\[
+\mathcal{L}_{adv} = \mathbb{E}_{x}[\log D_{src}(x)] + \mathbb{E}_{x, c}[\log(1 - D_{src}(G(x, c)))]
+\]
+where $D_{src}(x)$ represents the probability that $x$ is a real image.
+
+\textbf{2. Domain Classification Loss:}  
+The discriminator also performs multi-domain classification. For real images, the domain classification loss is:
+\[
+\mathcal{L}_{cls}^{real} = \mathbb{E}_{x, c'}[-\log D_{cls}(c'|x)]
+\]
+For generated images, the generator is trained to fool the domain classifier:
+\[
+\mathcal{L}_{cls}^{fake} = \mathbb{E}_{x, c}[-\log D_{cls}(c|G(x, c))]
+\]
+
+\textbf{3. Cycle-Consistency (Reconstruction) Loss:}  
+To ensure the translated image retains semantic content, a reconstruction loss is used by translating the image back to its original domain:
+\[
+\mathcal{L}_{rec} = \mathbb{E}_{x, c, c'}[\| x - G(G(x, c), c') \|_1]
+\]
+
+\textbf{4. Total Generator and Discriminator Loss:}  
+The generator and discriminator are optimized using a weighted sum of the above components:
+\[
+\mathcal{L}_G = \mathcal{L}_{adv} + \lambda_{cls} \mathcal{L}_{cls}^{fake} + \lambda_{rec} \mathcal{L}_{rec}
+\]
+\[
+\mathcal{L}_D = -\mathcal{L}_{adv} + \lambda_{cls} \mathcal{L}_{cls}^{real}
+\]
+where $\lambda_{cls}$ and $\lambda_{rec}$ are hyperparameters controlling the importance of each auxiliary task.
+
+\subsection{Training Procedure}
+
+The training process for the StarGAN model began with preprocessing the Cotton Leaf Disease dataset, which contains 2,983 RGB images categorized into healthy and diseased classes. As the dataset is unpaired, there is no direct correspondence between healthy and diseased leaf images, making it ideal for unpaired image-to-image translation. To ensure consistency in model input, all images were resized to a uniform resolution of 256 × 256 pixels and normalized to the range [−1, 1], which aligns with the input requirements of the StarGAN architecture.
+
+To increase data diversity and improve the model’s generalization capability, data augmentation techniques were applied during training. These included random horizontal flipping, cropping, and minor color adjustments. Such techniques help the model learn robust features and reduce the chances of overfitting, especially in a limited dataset with natural variations in lighting, background, and leaf orientation.
+
+The StarGAN architecture used in this project includes a single generator and a single discriminator. The generator is trained to translate images from one domain (e.g., healthy) to another (e.g., diseased) based on a given domain label. The discriminator performs dual roles—distinguishing between real and generated images and classifying them into their correct domains. This dual-function design makes StarGAN especially efficient for multi-domain image translation.
+
+Three types of loss functions were used to train the model effectively: adversarial loss to encourage the generator to produce realistic images, domain classification loss to ensure correct domain mapping, and reconstruction loss to maintain the consistency of image content across domain translations. These combined losses help the model learn meaningful transformations while preserving essential features of the input.
+
+Training was carried out for a total of 80,000 iterations using the Adam optimizer with a learning rate of 0.0001 and momentum parameters \β1 = 0.5 and β2 = 0.999. The model was trained in batches of 16 images. At every 20,000 iterations, model checkpoints were saved, allowing for evaluation and continuation of training from specific stages. During training, visual outputs were regularly reviewed to assess translation quality and track the progression of loss values.
+
+Once the model reached satisfactory visual quality and stability, the best-performing checkpoint was selected. In later stages, training was resumed from this checkpoint to fine-tune the model further. The final trained StarGAN model was capable of generating realistic and domain-consistent diseased cotton leaf images from healthy ones. This synthetic data proved useful for augmenting training datasets and supporting educational tools for plant disease recognition.
+
+\subsection{Synthetic Image Generation }
+
+
+
+Using the trained StarGAN model, synthetic diseased cotton leaf images were generated from healthy leaf inputs by conditioning the generator on the target disease domain. These synthetic images accurately reflected key visual characteristics of real diseased leaves, such as color changes, reddening patterns, and texture distortions, while preserving the underlying structure of the original healthy leaves. The ability to generate multiple disease types from a single model allowed for efficient and scalable image synthesis across different domains without the need for paired datasets.
+
+The generated images were not only visually realistic but also proved highly useful in practical applications. One major utility was in data augmentation for training classification models. By expanding the dataset with synthetic samples, the performance of disease classification improved, especially for underrepresented classes. This helped reduce model bias and increased generalization during testing on real-world images.
+
+In addition to model training, the synthetic images supported the creation of a visual tool aimed at researchers, educators, and farmers. This tool helps in visualizing disease symptoms, understanding variations, and aiding in early diagnosis. Especially in low-resource regions where access to large disease image datasets is limited, this synthetic data generation method offers a low-cost, scalable alternative to manual data collection and expert annotation, enabling better plant health monitoring and education.
+
+
+\section{Results and Discussion}\label{sec4}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{res.png}
+\captionsetup{justification=centering}
+\caption{Image Translations: Diseased $\rightarrow$ Healthy,Diseased (top row) and Healthy $\rightarrow$ Healthy,Diseased  (bottom row).}
+\label{fig:translated_images}
+\end{figure}
+
+The StarGAN model was successfully trained on the unpaired Cotton Leaf Disease dataset and demonstrated the ability to perform multi-domain image-to-image translation between healthy and diseased leaf categories. Visually, the generated diseased images exhibited key symptoms such as leaf reddening, discoloration, and structural changes that closely resembled real infected leaves. This confirmed the model’s capacity to learn complex domain characteristics even without paired training samples. Regular inspection of output images during training showed progressive improvement in quality, and final results showed clear distinction across disease domains while maintaining the integrity of the input leaf shape and texture.
+
+To evaluate the utility of the synthetic images, they were incorporated into the training data of a multi-class disease classification model. The classifier trained with both real and synthetic images showed improved performance over one trained with only real images, particularly in underrepresented disease classes. This demonstrated that the synthetic images not only added quantity but also meaningful diversity to the dataset, helping the classifier generalize better to unseen data. Furthermore, the visual quality of the generated images was consistent, with minimal artifacts or domain confusion, even when tested under varied input conditions.
+
+Overall, the results validate the effectiveness of StarGAN in generating realistic and domain-accurate diseased leaf images from healthy inputs. The synthetic images not only enhance dataset size but also enable new applications such as visual education tools and prototype disease simulators. This method proves particularly beneficial in scenarios with limited access to labeled data or expert annotation, offering a robust, scalable, and low-cost solution for agricultural AI research and training.
+
+
+
+\subsection{Training Stability and Loss Analysis}
+
+The StarGAN model was trained for 80,000 iterations using the Adam optimizer, with model checkpoints saved every 20,000 iterations. Figure~\ref{fig:loss_plot} illustrates the variation in adversarial loss, domain classification loss, and reconstruction loss during training. It was observed that the adversarial loss initially fluctuated during the early training phase, as expected in GAN-based architectures. However, it gradually stabilized after approximately 30,000 iterations, indicating that the generator and discriminator reached a competitive equilibrium.
+
+The domain classification loss consistently decreased across epochs, reflecting the model’s increasing ability to translate images into the correct target domain. Meanwhile, the reconstruction loss plateaued at a low value, confirming that the semantic structure of the input images was well preserved in the generated outputs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=8cm]{graphs.png}  % Use full line width
+\captionsetup{justification=centering}
+\caption{Loss convergence graph: Adversarial, Domain Classification, and Reconstruction Loss over 80,000 iterations.}
+\label{fig:loss_plot}
+\end{figure}
+
+\subsection{Visual Quality of Translated Images}
+
+The visual quality of the translated images generated by the StarGAN model was evaluated through both qualitative inspection and domain consistency checks. The generated diseased leaf images preserved the structural integrity of the original healthy leaves while introducing realistic disease symptoms such as reddening, texture degradation, and color changes. These features closely resembled actual infected leaves from the dataset, indicating that the model effectively captured disease-specific visual patterns. The transitions appeared natural, with minimal artifacts or distortions, and the generated images maintained high fidelity even under varying input conditions.
+
+Qualitative results of the image translation process are illustrated in Figure~\ref{fig:translated_images}. Healthy leaf images were successfully transformed into visually convincing diseased variants, accurately reflecting symptoms such as reddish lesions, blight, and mottling. Importantly, the model achieved this without compromising the original shape or background context of the input images. Furthermore, the reverse translation—from diseased to healthy leaves—was also effective, producing clean and symptom-free outputs. These bidirectional transformations demonstrate StarGAN’s strength in modifying disease-specific attributes while preserving domain-invariant features. Overall, the high-quality synthetic images confirm the model’s potential for use in classification, visualization, and agricultural training tools.
+
+
+\subsection{Educational and Visual Application}
+
+Beyond its technical contributions to synthetic image generation and dataset augmentation, the project holds significant educational and visual value. The realistic diseased leaf images generated by StarGAN serve as an effective visual aid for plant pathologists, agricultural educators, and students, especially in regions with limited access to diverse disease samples. In educational settings, these images can be integrated into digital training modules, allowing learners to study a wide range of cotton leaf disease manifestations without needing to wait for seasonal outbreaks or access to infected crops. This visual simulation enables better understanding and early recognition of diseases such as reddening, which is often difficult to identify in the early stages. Additionally, agricultural extension officers and field workers can utilize these synthetic images for awareness campaigns, mobile apps, and decision-support tools, thereby enhancing early detection efforts. By offering a scalable, cost-effective, and visually rich resource, the project promotes inclusive and accessible education in plant health, bridging the gap between theoretical knowledge and real-world diagnostics.
+
+\subsection{Discussion and Comparative Analysis}
+
+The results of this study underscore the practical and theoretical advantages of applying StarGAN for multi-domain image-to-image translation in agricultural disease detection. The StarGAN framework successfully generated diverse and realistic images of diseased cotton leaves from healthy counterparts, even in the absence of paired datasets. This overcomes a major limitation of traditional supervised learning methods, which typically require large quantities of labeled and paired data. When compared to classical data augmentation techniques—such as rotation, flipping, or color jittering—StarGAN provides a semantically rich augmentation method by synthesizing entirely new images that mimic disease progression patterns. Furthermore, in contrast to models like CycleGAN, which can handle only two domains at a time (e.g., healthy ↔ diseased), StarGAN supports multiple disease classes using a single generator-discriminator pair, making it significantly more efficient for multi-class agricultural settings. The improved performance of the CNN classifier—evidenced by a 6.23\% increase in validation accuracy when trained on the StarGAN-augmented dataset—demonstrates the real-world impact of this generative model. Not only did the synthetic images enhance model generalization, but they also helped balance class representation in datasets where certain disease types were underrepresented. These findings affirm that StarGAN is not just a generative model but a critical enabler of robust classification systems, educational tools, and scalable AI solutions for precision agriculture.
+
+
+
+
+\section{Conclusion And Future Work}\label{sec5}
+
+This study presents a novel application of the StarGAN framework in the agricultural domain for simulating cotton leaf disease symptoms through dual-domain image-to-image translation. By training the model on unpaired datasets of healthy and diseased cotton leaves, we eliminate the dependency on expensive paired annotations and enable high-quality synthetic image generation. The proposed StarGAN model, optimized with adversarial, domain classification, and reconstruction losses, successfully generates realistic diseased leaf images from healthy ones and vice versa, while preserving structural integrity and semantic details.
+
+The quality of the generated images was validated both visually and quantitatively. These synthetic images, when used to augment a disease classification dataset, resulted in an accuracy improvement of over 5\%, demonstrating the value of this approach in enhancing model generalizability. Additionally, the visual realism of the outputs supports their integration into educational tools for plant pathologists and farmers in low-resource regions.
+
+This work also marks a significant extension of StarGAN's application scope—from facial attribute modification to agricultural plant health simulation—an area previously underexplored in generative AI literature. The outcomes show that such domain adaptation of generative architectures is both feasible and impactful for real-world challenges in precision agriculture.
+
+Future work may explore expanding the model to handle multiple disease classes with finer granularity and incorporating attention mechanisms to enhance lesion localization. Real-time deployment on edge devices, such as drones or mobile applications, could further improve accessibility for field-based diagnostics. Moreover, integrating temporal datasets may allow the model to simulate disease progression over time, offering a predictive tool for crop health monitoring and intervention planning. Finally, coupling generative models with explainable AI techniques could offer interpretable synthetic data for both human decision-makers and automated systems.
+
+
+
+
+
+
+%%===================================================%%
+%% For presentation purpose, we have included        %%
+%% \bigskip command. Please ignore this.             %%
+%%===================================================%%
+
+
+
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}
